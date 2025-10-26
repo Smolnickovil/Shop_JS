@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>task2</title>
+  </head>
+  <body>
+    <script>
+        "use strict";
+
+        let favorites = [];
+        let baskets = [];
+        const products = [
+            ["Кеды", "классные кеды", 5600, 3200],
+            ["Кросы", "кожанные кросовки", 7800, 4400],
+            ["Тапки", "что-то не богатом", 3500, 1800],
+            ["Худи", "строгое зуди", 5500, 4800],
+            ["Водолазка", "прям как у Джопса", 7300, 5800],
+        ];
+
+        function start() {
+            let nav = +prompt("1 - Каталог товаров\n2 - Избранное\n3 - Корзина");
+
+            if (nav > 0 && nav <4) {
+                console.log(nav);
+                if (nav == 1) my_pages.katalogFun();
+                else if (nav == 2) my_pages.favoriteFun();
+                else if (nav == 3) my_pages.basketFun(); 
+            } else {
+                alert("Попробуй еще раз")
+                start()
+            }
+        }
+
+
+        function outProducts(goods, goodsLen, stringValue) {
+            let outGoods = '';
+            let valueUse;
+            let i = 0;
+            while(i < goodsLen){
+                outGoods += (`№${i+1}  Товар: ${goods[i][0]} Описание: ${goods[i][1]} Цена: ${goods[i][2]}р.\n`);
+                i++;
+            }
+
+            valueUse = prompt(outGoods + stringValue);
+            console.log(`valueUse = ${valueUse}`);
+            if(valueUse.length == 2) valueUse = +(valueUse.replaceAll(' ', '')) - 1;
+            return(valueUse);
+        }
+
+        class Pages {
+            constructor(prod, bask, fav) {
+                this.prod = prod;
+                this.bask = bask;
+                this.fav = fav;
+            };
+
+            katalogFun() {
+                const katalogLen = products.length;
+                let valueUse = outProducts(products, katalogLen, '1)Добавить в карзину 2)В избранное 3)На главную');
+                let i = 0;
+                
+                while(i < katalogLen){
+                    if(valueUse == +(`1${i}`)) baskets.push(products[i]);
+                    else if(valueUse == +(`2${i}`)) favorites.push(products[i]);
+                    else if(valueUse == 3) start();
+                    i++; 
+                }
+                console.log(baskets);
+                // alert(baskets);
+                start();
+            }
+
+            basketFun() {
+                let basketLen = baskets.length;
+                let valueUse = +outProducts(baskets, basketLen, '\n1)Купить 2)Удалить 3)На главную');
+                let i = 0;
+                console.log(valueUse);
+                
+                while(i == 0 || i < basketLen){
+                    switch(valueUse) {
+                        case +(`1${i}`):
+                            alert(`Поздравляю с покупкой '${baskets[i][0]}'!`);
+                            baskets.splice(baskets[i],1);
+                            break;
+                        case +(`2${i}`):
+                            alert(`Товар ${baskets[i][0]} успешно удален из корзины`)
+                            baskets.splice(baskets[i]);
+                            break;
+                        case 3:
+                            start();
+                            break;
+                        default:
+                            alert('Возможно вы ввели не верные значения, попробуйте снова');
+                    }
+                    i++; 
+                }
+                my_pages.basketFun();
+            }
+
+            favoriteFun(){
+                let favoriteLen = favorites.length;
+                let valueUse = +outProducts(favorites, favoriteLen, '\n1)Добавить в корзину 2)Удалить 3)На главную');
+                let i = 0;
+                console.log(valueUse);
+                
+                while(i == 0 || i < favoriteLen){
+                    switch(valueUse) {
+                        case +(`1${i}`):
+                            alert(`Товар '${favorites[i][0]}' успешно добавлен в корзину!`);
+                            baskets.push(favorites[i]);
+                            favorites.splice(favorites[i],1);
+                            break;
+                        case +(`2${i}`):
+                            alert(`Товар ${favorites[i][0]} успешно удален из корзины`)
+                            favorites.splice(favorites[i]);
+                            break;
+                        case 3:
+                            start();
+                            break;
+                        default:
+                            alert('Возможно вы ввели не верные значения, попробуйте снова');
+                    }
+                    i++; 
+                }
+                my_pages.favoriteFun();
+            }
+
+        }
+
+        const my_pages = new Pages();
+        start();
+    </script>
+  </body>
+</html>
